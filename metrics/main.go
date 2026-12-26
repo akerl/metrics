@@ -1,3 +1,4 @@
+// Package metrics defines individual metric options and sets
 package metrics
 
 import (
@@ -51,6 +52,8 @@ func (m *Metric) TagString() string {
 }
 
 // Validate confirms that the Metric fields are set with valid values
+//
+//revive:disable-next-line:cognitive-complexity
 func (m *Metric) Validate() bool {
 	if !metricRegex.MatchString(m.Name) {
 		logger.DebugMsgf("invalid metric name: %s", m.Name)

@@ -1,3 +1,4 @@
+// Package server defines a metrics HTTP endpoint
 package server
 
 import (
@@ -46,6 +47,7 @@ func (s *Server) handleMetrics(w http.ResponseWriter, _ *http.Request) {
 		http.Error(w, "invalid metrics file", http.StatusInternalServerError)
 	} else {
 		logger.DebugMsg("successful metrics request")
+		//revive:disable-next-line:unhandled-error
 		io.WriteString(w, s.Cache.MetricSet.String())
 	}
 }
